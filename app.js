@@ -40,7 +40,7 @@ function screenTextEnable(tag, text){
 
 let number, tittleElement, subTittle, mathNumber
 
-number = 2;
+number = 10;
 
 mathNumber = cratRandomNumber();
 
