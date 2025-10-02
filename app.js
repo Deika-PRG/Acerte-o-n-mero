@@ -2,27 +2,45 @@ function getValueUser (){
 
    let user = parseInt(document.querySelector('input').value);
 
-   return user;
+   return user ? user : '';
 };
+
+const numerosSorteados = [];
 
 function cratRandomNumber (){
 
     let numerogerado = parseInt(Math.random() *number +1);
-
-    return numerogerado;
     
+    if(numerogerado === numerosSorteados[numerosSorteados.length -1]){
+
+        let novonumero = numerogerado;
+
+        numerosSorteados.shift();
+        
+        while (numerogerado == novonumero){
+            numerogerado = parseInt(Math.random() *number +1);
+        };
+        
+        return numerogerado;
+
+    }else{
+        
+        numerosSorteados.push(numerogerado);        
+        
+        return numerogerado;
+    };
+
+        
 };
 
-function screenTextEnable(tag, text, array){
+function screenTextEnable(tag, text){
     let element = document.querySelector(tag);
     element.innerHTML = text;
 };
 
 let number, tittleElement, subTittle, mathNumber
 
-
-
-number = 10;
+number = 2;
 
 mathNumber = cratRandomNumber();
 
@@ -46,12 +64,18 @@ function reniciar (){
 };
 
 function tryUser(){
-
+    let numberUser = getValueUser()
+    if(numberUser == ''){
+        alert('Favor digite um número Valido!')
+    }
+    else{
     let userNumber = getValueUser();
 
     let errou = `O número ${userNumber} não esta correto :(`;
 
     let acerto = 'Parabens pelo acerto!';
+
+    
     
     if(userNumber != mathNumber){
         
@@ -60,14 +84,14 @@ function tryUser(){
         tentativas++;
 
         let input = document.querySelector('input')
-        input.value = '';
+        input.value = null;
     } 
     else{
+
         document.getElementById('reiniciar').removeAttribute('disabled')
         screenTextEnable('h2', '');
         screenTextEnable('h1', acerto);
         screenTextEnable('p', tentativas == 1 ? 'Boa de primeira!' : `Você acertou na ${tentativas} tentativa!`);
-        
     };
-
+    };
 };
