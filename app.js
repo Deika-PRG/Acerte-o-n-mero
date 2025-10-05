@@ -36,6 +36,8 @@ function cratRandomNumber (){
 function screenTextEnable(tag, text){
     let element = document.querySelector(tag);
     element.innerHTML = text;
+    responsiveVoice.speak(text, 'Brazilian Portuguese Female',
+        {rate:1.2});
 };
 
 let number, tittleElement, subTittle, mathNumber
@@ -91,7 +93,7 @@ function tryUser(){
         document.getElementById('reiniciar').removeAttribute('disabled')
         screenTextEnable('h2', '');
         screenTextEnable('h1', acerto);
-        screenTextEnable('p', tentativas == 1 ? 'Boa de primeira!' : `Você acertou na ${tentativas} tentativa!`);
+        screenTextEnable('p', tentativas == 1 ? 'Boa de primeira!' : `Você acertou na ${tentativas}º tentativa!`);
     };
     };
 };
